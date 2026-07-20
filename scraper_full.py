@@ -192,7 +192,7 @@ def main():
     supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
     # 查现有数据
-    existing = supabase.table('trade_records').select('plan,fund_code,trade_date,action,units').execute()
+    existing = supabase.table('qieman_1_s150').select('plan,fund_code,trade_date,action,units').execute()
     existing_keys = set()
     if existing.data:
         for r in existing.data:
@@ -200,14 +200,14 @@ def main():
     before_count = len(existing_keys)
 
     # Upsert
-    supabase.table('trade_records').upsert(
+    supabase.table('qieman_1_s150').upsert(
         all_records,
         on_conflict='plan,fund_code,trade_date,action,units',
         ignore_duplicates=False
     ).execute()
 
     # 查写入后
-    after_check = supabase.table('trade_records').select('id', count='exact').execute()
+    after_check = supabase.table('qieman_1_s150').select('id', count='exact').execute()
     after_count = after_check.count if hasattr(after_check, 'count') else len(after_check.data or [])
 
     # 找出新增记录
